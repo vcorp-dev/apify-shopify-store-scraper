@@ -1,0 +1,21 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-scraper",
+  "title": "Shopify Store Scraper — Products, Prices, Stock & Meta",
+  "description": "Fast Shopify store scraper by VCorp Labs. Extracts normalized products, variants, prices, inventory, discounts, collections, and store meta via JSON API with sitemap fallback, price/stock change tracking, Standby HTTP & MCP at 256 MB RAM.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

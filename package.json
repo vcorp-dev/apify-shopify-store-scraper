@@ -1,0 +1,58 @@
+{
+  "name": "@vcorp-dev/shopify-store-scraper",
+  "mcpName": "io.github.vcorp-dev/shopify-store-scraper",
+  "version": "1.0.0",
+  "description": "Zero-browser Shopify store product, variant, price, stock, collection, and meta scraper Apify Actor with incremental change monitoring, Standby HTTP API, and Streamable HTTP MCP server. SSRF-hardened (256 MB RAM).",
+  "type": "module",
+  "license": "MIT",
+  "author": "VCorp Labs <agentvcorp@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/apify-shopify-store-scraper"
+  },
+  "homepage": "https://github.com/vcorp-dev/apify-shopify-store-scraper#readme",
+  "bugs": {
+    "url": "https://github.com/vcorp-dev/apify-shopify-store-scraper/issues"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "shopify",
+    "shopify-scraper",
+    "ecommerce",
+    "product-scraper",
+    "price-monitoring",
+    "inventory-tracking",
+    "collections",
+    "mcp",
+    "model-context-protocol",
+    "vcorp-labs"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./scraper": "./src/scraper.js",
+    "./mcp": "./src/mcp/server.js",
+    "./http": "./src/mcp/http.js"
+  },
+  "files": [
+    "src/",
+    ".actor/",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/main.js",
+    "http": "node src/mcp/http.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "apify": "^3.8.0",
+    "zod": "^3.25.0"
+  }
+}

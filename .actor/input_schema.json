@@ -1,0 +1,126 @@
+{
+  "title": "Shopify Store Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Scrape public Shopify stores via /products.json, /collections.json, and /meta.json with automatic sitemap fallback, filters, and incremental price/stock change monitoring.",
+  "properties": {
+    "stores": {
+      "title": "Shopify Stores",
+      "type": "array",
+      "description": "List of public Shopify store domains or URLs (e.g., allbirds.com, https://www.chubbiesshorts.com). Apex/www is normalized automatically; invalid URLs are skipped cleanly.",
+      "editor": "stringList",
+      "prefill": [
+        "allbirds.com",
+        "chubbiesshorts.com"
+      ],
+      "maxItems": 50
+    },
+    "collection": {
+      "title": "Collection Handle Filter",
+      "type": "string",
+      "description": "Optional Shopify collection handle (e.g., mens-shoes) to scrape /collections/<handle>/products.json instead of the full catalog.",
+      "editor": "textfield",
+      "maxLength": 200
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Per Store",
+      "type": "integer",
+      "description": "Maximum matching products to emit per store.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxItems": {
+      "title": "Max Total Products",
+      "type": "integer",
+      "description": "Hard global cap on total product records emitted and billed across all stores in this run.",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "query": {
+      "title": "Keyword Filter",
+      "type": "string",
+      "description": "Optional case-insensitive keyword filter matching title, vendor, product type, tags, SKU, or description.",
+      "editor": "textfield",
+      "maxLength": 200
+    },
+    "vendor": {
+      "title": "Vendor Filter",
+      "type": "string",
+      "description": "Optional case-insensitive exact/substring vendor filter.",
+      "editor": "textfield",
+      "maxLength": 200
+    },
+    "productType": {
+      "title": "Product Type Filter",
+      "type": "string",
+      "description": "Optional case-insensitive product type filter.",
+      "editor": "textfield",
+      "maxLength": 200
+    },
+    "tag": {
+      "title": "Tag Filter",
+      "type": "string",
+      "description": "Optional case-insensitive product tag filter.",
+      "editor": "textfield",
+      "maxLength": 200
+    },
+    "inStockOnly": {
+      "title": "In-Stock Only",
+      "type": "boolean",
+      "description": "Emit only products where at least one variant is currently available.",
+      "default": false
+    },
+    "minDiscountPct": {
+      "title": "Minimum Discount (%)",
+      "type": "number",
+      "description": "Emit only products whose max discount percentage vs. compare-at price is at least this value (0-100).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "includeStoreMeta": {
+      "title": "Include Store Meta & Collections",
+      "type": "boolean",
+      "description": "Fetch /meta.json and /collections.json to build STORE_SUMMARIES with currency, country, avgPrice, inStockRate, and topVendors.",
+      "default": true
+    },
+    "useSitemapFallback": {
+      "title": "Use Sitemap Fallback",
+      "type": "boolean",
+      "description": "Fall back to /sitemap.xml / sitemap_products_1.xml when /products.json is disabled or rate-limited. Unhydrated sitemap stubs are emitted free (never billed product-record).",
+      "default": true
+    },
+    "stateKey": {
+      "title": "Incremental State Key (Batch Mode Only)",
+      "type": "string",
+      "description": "Optional key in the persistent named KV store (shopify-store-scraper-state) to persist product price/stock snapshots and compute diffStatus (new, price_changed, restocked, out_of_stock, unchanged). Allowed chars: a-zA-Z0-9!-_.'(). Reserved keys (RUN_SUMMARY, STORE_SUMMARIES, INPUT, OUTPUT) are rejected.",
+      "editor": "textfield",
+      "maxLength": 128
+    },
+    "onlyChanged": {
+      "title": "Only Emit Changed Products",
+      "type": "boolean",
+      "description": "When stateKey is set, emit and bill only new, price_changed, restocked, or out_of_stock products.",
+      "default": false
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP fetch timeout per request in milliseconds (1000-8000).",
+      "default": 8000,
+      "minimum": 1000,
+      "maximum": 8000
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Stores",
+      "type": "integer",
+      "description": "Maximum stores fetched concurrently (1-5).",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 5
+    }
+  },
+  "required": ["stores"]
+}

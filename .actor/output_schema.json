@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Scraper Output",
+  "description": "Normalized Shopify product records in the default dataset, per-store metadata and pricing summaries in STORE_SUMMARIES, and run execution statistics in RUN_SUMMARY.",
+  "properties": {
+    "products": {
+      "type": "string",
+      "title": "Shopify Products Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "storeSummaries": {
+      "type": "string",
+      "title": "Store Summaries (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/STORE_SUMMARIES"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Execution Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

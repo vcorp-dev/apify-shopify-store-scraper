@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "actor-start": {
+      "eventTitle": "Actor Start",
+      "eventDescription": "Charged once per batch Actor run.",
+      "eventPriceUsd": 0.002
+    },
+    "product-record": {
+      "eventTitle": "Product Record",
+      "eventDescription": "Charged per full or hydrated Shopify product record from /products.json or /products/<handle>.json ($0.50 per 1,000 products). Free on unhydrated sitemap_fallback stubs, 404, non-Shopify, blocked, and error stores.",
+      "eventPriceUsd": 0.0005
+    },
+    "store-meta": {
+      "eventTitle": "Store Meta Lookup",
+      "eventDescription": "Charged per successful Standby /v1/store or get_shopify_store_meta lookup returning /meta.json or /collections.json. Free on invalid, blocked, or non-Shopify domains.",
+      "eventPriceUsd": 0.0005
+    }
+  }
+}

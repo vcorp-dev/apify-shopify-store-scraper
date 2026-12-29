@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vcorp-dev/shopify-store-scraper",
+  "title": "Shopify Store Scraper — Products, Prices, Stock & Meta",
+  "description": "Fast, zero-browser Shopify store scraper extracting normalized products, variants, prices, stock availability, discounts, collections, and store meta via JSON API with sitemap fallback and price/stock change tracking over Streamable HTTP MCP.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/vcorp-dev/apify-shopify-store-scraper",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grant-mckinsey--shopify-store-scraper.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token (Bearer <APIFY_TOKEN>) required for Apify Standby access.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
